@@ -434,7 +434,8 @@ static void cmd_job_op(op_t op, const char *idstr)
     int was_paused = (j->state == JOB_PAUSED);
     log_event(op == OP_PAUSE ? "PAUSE_REQ" : op == OP_RESUME ? "RESUME_REQ" : "STOP_REQ",
               j->id, j->pid, "request signal=%s", sig_name(sig));
-if (kill(-j->pid, sig) < 0) {
+/* negative pid = signal the job's whole process group (set by setpgid at start) */
+    if (kill(-j->pid, sig) < 0) {
     int e = errno;
         printf("Error: kill(%d, %s) failed: %s\n", (int)j->pid, sig_name(sig), strerror(e));
         log_event("FAILURE", j->id, j->pid, "kill(%s) failed: %s", sig_name(sig), strerror(e));
