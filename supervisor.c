@@ -434,14 +434,14 @@ static void cmd_job_op(op_t op, const char *idstr)
     int was_paused = (j->state == JOB_PAUSED);
     log_event(op == OP_PAUSE ? "PAUSE_REQ" : op == OP_RESUME ? "RESUME_REQ" : "STOP_REQ",
               j->id, j->pid, "request signal=%s", sig_name(sig));
-    if (kill(j->pid, sig) < 0) {
-        int e = errno;
+if (kill(-j->pid, sig) < 0) {
+    int e = errno;
         printf("Error: kill(%d, %s) failed: %s\n", (int)j->pid, sig_name(sig), strerror(e));
         log_event("FAILURE", j->id, j->pid, "kill(%s) failed: %s", sig_name(sig), strerror(e));
         drain_children();
         return;
     }
-    if (op == OP_STOP && was_paused && kill(j->pid, SIGCONT) < 0 && errno != ESRCH) {
+    if (op == OP_STOP && was_paused && kill(-j->pid, SIGCONT) < 0 && errno != ESRCH) {
         /* a stopped process only acts on SIGTERM after it is continued */
         log_event("FAILURE", j->id, j->pid, "kill(SIGCONT) failed: %s", strerror(errno));
     }
