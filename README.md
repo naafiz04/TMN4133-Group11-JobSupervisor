@@ -18,8 +18,7 @@ gcc -Wall -Wextra -O2 -o jobsupervisor supervisor.c jobs.c logger.c
 or make (and make clean). The build produces no warnings.  
 **Run**  
 Run everything from the project directory (the workloads are looked up in ./workloads).  
-| | |  
-|-|-|  
+
 | **Mode** | **Command** |   
 | Interactive menu | ./jobsupervisor |   
 | Non-interactive script | ./jobsupervisor --script demo.jobs |   
