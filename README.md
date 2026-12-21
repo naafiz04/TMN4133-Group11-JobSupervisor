@@ -1,9 +1,7 @@
 **JobSupervisor (TMN4133 System Programming - Group Project)**  
 A Linux terminal tool that starts small lab jobs (simulated backup and report workloads),  
-   
- shows their state, and lets staff pause, resume or stop them. It uses fork(), execv(),  
-   
- waitpid(), kill(), sigaction() and pselect(). Every job it starts is reaped before exit.  
+shows their state, and lets staff pause, resume or stop them. It uses fork(), execv(),  
+waitpid(), kill(), sigaction() and pselect(). Every job it starts is reaped before exit.  
 
 **Repository:** https://github.com/naafiz04/TMN4133-Group11-JobSupervisor
 
