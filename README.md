@@ -4,13 +4,17 @@ A Linux terminal tool that starts small lab jobs (simulated backup and report wo
  shows their state, and lets staff pause, resume or stop them. It uses fork(), execv(),  
    
  waitpid(), kill(), sigaction() and pselect(). Every job it starts is reaped before exit.  
-**Repository:** 
- https://github.com/naafiz04/TMN4133-Group11-JobSupervisor
-**Group:11**   
- **Submitted commit / tag:**   
-**Requirements**  
-Linux (tested on Fedora Workstation 44, GCC 13.3.0), GCC, make (optional), ps (for the tests), Python 3 (only for tests/run_tests.py).  
+
+**Repository:** https://github.com/naafiz04/TMN4133-Group11-JobSupervisor
+
+**Group:** 11
+
+**Submitted commit / tag:**   
+
+**Requirements** Linux (tested on Fedora Workstation 44, GCC 13.3.0), GCC, make (optional), ps (for the tests), Python 3 (only for tests/run_tests.py).  
+
 **Build**  
+
 Exact commands (the Makefile runs the same three):  
 gcc -Wall -Wextra -O2 -o jobsupervisor supervisor.c jobs.c logger.c  
  gcc -Wall -Wextra -O2 -o workloads/backup workloads/backup.c  
