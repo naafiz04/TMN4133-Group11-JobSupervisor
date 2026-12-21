@@ -1,4 +1,3 @@
-/* jobs.h - job table for JobSupervisor (TMN4133 group project) */
 #ifndef JOBS_H
 #define JOBS_H
 
