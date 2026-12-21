@@ -16,7 +16,7 @@ static void one_second(void)
 {
     struct timespec ts = { 1, 0 };
     while (nanosleep(&ts, &ts) == -1 && errno == EINTR)
-        
+        ;
 }
 
 static int run_workload(const char *name, const char *unit, int default_secs,
