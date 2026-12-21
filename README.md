@@ -5,6 +5,7 @@ On exit, every job it started is terminated and reaped. Built in C with `fork()`
  
 TMN4133 System Programming, Group 11 (LU3 Process Management, LU4 Signals).
 
+|||
 |---|---|
 | Repository | https://github.com/naafiz04/TMN4133-Group11-JobSupervisor (private) |
 | Members | Chrisler Clarens Anak Candder
