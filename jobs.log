@@ -1,0 +1,110 @@
+2026-12-14 06:40:46 CLI START job=1 pid=664 workload=backup secs=12 exit=0
+2026-12-14 06:40:46 CLI PAUSE_REQ job=1 pid=664 request signal=SIGSTOP
+2026-12-14 06:40:46 CLI PAUSED job=1 pid=664 confirmed signal=SIGSTOP
+2026-12-14 06:40:47 CLI RESUME_REQ job=1 pid=664 request signal=SIGCONT
+2026-12-14 06:40:47 CLI RESUMED job=1 pid=664 confirmed signal=SIGCONT
+2026-12-14 06:40:48 CLI STOP_REQ job=1 pid=664 request signal=SIGTERM
+2026-12-14 06:40:48 CLI TERMINATED job=1 pid=664 signal=SIGTERM(15)
+2026-12-14 06:40:49 CLI SHUTDOWN_BEGIN reason="script exit" live=0
+2026-12-14 06:40:49 CLI SHUTDOWN remaining=0
+2026-12-14 06:40:50 MENU START job=1 pid=669 workload=backup secs=6 exit=0
+2026-12-14 06:40:51 MENU START job=2 pid=671 workload=report secs=6 exit=0
+2026-12-14 06:40:53 MENU PAUSE_REQ job=1 pid=669 request signal=SIGSTOP
+2026-12-14 06:40:53 MENU PAUSED job=1 pid=669 confirmed signal=SIGSTOP
+2026-12-14 06:40:55 MENU RESUME_REQ job=1 pid=669 request signal=SIGCONT
+2026-12-14 06:40:55 MENU RESUMED job=1 pid=669 confirmed signal=SIGCONT
+2026-12-14 06:40:56 MENU STOP_REQ job=2 pid=671 request signal=SIGTERM
+2026-12-14 06:40:56 MENU TERMINATED job=2 pid=671 signal=SIGTERM(15)
+2026-12-14 06:40:57 MENU SHUTDOWN_BEGIN reason="menu exit" live=1
+2026-12-14 06:40:57 MENU STOP_REQ job=1 pid=669 shutdown signal=SIGTERM
+2026-12-14 06:40:57 MENU TERMINATED job=1 pid=669 signal=SIGTERM(15)
+2026-12-14 06:40:57 MENU SHUTDOWN remaining=0
+2026-12-21 14:22:26 CLI START job=1 pid=28190 workload=backup secs=12 exit=0
+2026-12-21 14:22:26 CLI PAUSE_REQ job=1 pid=28190 request signal=SIGSTOP
+2026-12-21 14:22:26 CLI PAUSED job=1 pid=28190 confirmed signal=SIGSTOP
+2026-12-21 14:22:27 CLI RESUME_REQ job=1 pid=28190 request signal=SIGCONT
+2026-12-21 14:22:27 CLI RESUMED job=1 pid=28190 confirmed signal=SIGCONT
+2026-12-21 14:22:28 CLI STOP_REQ job=1 pid=28190 request signal=SIGTERM
+2026-12-21 14:22:28 CLI TERMINATED job=1 pid=28190 signal=SIGTERM(15)
+2026-12-21 14:22:29 CLI SHUTDOWN_BEGIN reason="script exit" live=0
+2026-12-21 14:22:29 CLI SHUTDOWN remaining=0
+2026-12-21 15:02:28 MENU INTERRUPT SIGINT received
+2026-12-21 15:02:28 MENU SHUTDOWN_BEGIN reason="SIGINT" live=0
+2026-12-21 15:02:28 MENU SHUTDOWN remaining=0
+2026-12-21 15:02:28 CLI FAILURE cannot open script 'FILE': No such file or directory
+2026-12-21 15:06:17 MENU ERROR cmd="start seconds" reason="unknown workload 'seconds' (use backup or report)"
+2026-12-21 15:06:21 MENU ERROR cmd="start 2" reason="unknown workload '2' (use backup or report)"
+2026-12-21 15:06:33 MENU INTERRUPT SIGINT received
+2026-12-21 15:06:33 MENU SHUTDOWN_BEGIN reason="SIGINT" live=0
+2026-12-21 15:06:33 MENU SHUTDOWN remaining=0
+2026-12-21 15:06:33 CLI FAILURE cannot open script 'FILE': No such file or directory
+2026-12-21 15:07:01 CLI FAILURE cannot open script 'FILE': No such file or directory
+2026-12-21 15:07:22 MENU START job=1 pid=42428 workload=backup secs=30 exit=0
+2026-12-21 15:07:52 MENU EXIT job=1 pid=42428 code=0
+2026-12-21 15:07:55 MENU START job=2 pid=42568 workload=report secs=60 exit=0
+2026-12-21 15:08:35 MENU INTERRUPT SIGINT received
+2026-12-21 15:08:35 MENU SHUTDOWN_BEGIN reason="SIGINT" live=1
+2026-12-21 15:08:35 MENU STOP_REQ job=2 pid=42568 shutdown signal=SIGTERM
+2026-12-21 15:08:35 MENU TERMINATED job=2 pid=42568 signal=SIGTERM(15)
+2026-12-21 15:08:35 MENU SHUTDOWN remaining=0
+2026-12-21 15:09:10 MENU START job=1 pid=42897 workload=backup secs=60 exit=0
+2026-12-21 15:09:18 MENU START job=2 pid=42926 workload=report secs=60 exit=0
+2026-12-21 15:10:10 MENU EXIT job=1 pid=42897 code=0
+2026-12-21 15:10:18 MENU EXIT job=2 pid=42926 code=0
+2026-12-21 15:20:42 MENU START job=3 pid=45969 workload=backup secs=60 exit=0
+2026-12-21 15:20:51 MENU START job=4 pid=46000 workload=report secs=60 exit=0
+2026-12-21 15:21:10 MENU ERROR cmd="stop 45969" reason="no such job 45969"
+2026-12-21 15:21:37 MENU ERROR cmd="stop 45969" reason="no such job 45969"
+2026-12-21 15:21:42 MENU EXIT job=3 pid=45969 code=0
+2026-12-21 15:21:48 MENU SHUTDOWN_BEGIN reason="menu exit" live=1
+2026-12-21 15:21:48 MENU STOP_REQ job=4 pid=46000 shutdown signal=SIGTERM
+2026-12-21 15:21:48 MENU TERMINATED job=4 pid=46000 signal=SIGTERM(15)
+2026-12-21 15:21:48 MENU SHUTDOWN remaining=0
+2026-12-21 15:23:32 MENU START job=1 pid=46706 workload=report secs=60 exit=0
+2026-12-21 15:24:05 MENU INTERRUPT SIGINT received
+2026-12-21 15:24:05 MENU SHUTDOWN_BEGIN reason="SIGINT" live=1
+2026-12-21 15:24:05 MENU STOP_REQ job=1 pid=46706 shutdown signal=SIGTERM
+2026-12-21 15:24:05 MENU TERMINATED job=1 pid=46706 signal=SIGTERM(15)
+2026-12-21 15:24:05 MENU SHUTDOWN remaining=0
+2026-12-21 15:24:37 MENU START job=1 pid=47029 workload=report secs=60 exit=0
+2026-12-21 15:24:42 MENU ERROR cmd="menu" reason="invalid choice 'ps' (enter 1-6)"
+2026-12-21 15:25:37 MENU EXIT job=1 pid=47029 code=0
+2026-12-21 15:25:46 MENU INTERRUPT SIGINT received
+2026-12-21 15:25:46 MENU SHUTDOWN_BEGIN reason="SIGINT" live=0
+2026-12-21 15:25:46 MENU SHUTDOWN remaining=0
+2026-12-21 15:25:58 MENU START job=1 pid=47379 workload=report secs=60 exit=0
+2026-12-21 15:26:39 MENU PAUSE_REQ job=1 pid=47379 request signal=SIGSTOP
+2026-12-21 15:26:39 MENU PAUSED job=1 pid=47379 confirmed signal=SIGSTOP
+2026-12-21 15:27:04 MENU RESUME_REQ job=1 pid=47379 request signal=SIGCONT
+2026-12-21 15:27:04 MENU RESUMED job=1 pid=47379 confirmed signal=SIGCONT
+2026-12-21 15:27:22 MENU EXIT job=1 pid=47379 code=0
+2026-12-21 15:32:34 MENU INTERRUPT SIGINT received
+2026-12-21 15:32:34 MENU SHUTDOWN_BEGIN reason="SIGINT" live=0
+2026-12-21 15:32:34 MENU SHUTDOWN remaining=0
+2026-12-21 15:32:49 MENU START job=1 pid=49310 workload=report secs=5 exit=0
+2026-12-21 15:32:54 MENU EXIT job=1 pid=49310 code=0
+2026-12-21 16:03:07 MENU INTERRUPT SIGINT received
+2026-12-21 16:03:07 MENU SHUTDOWN_BEGIN reason="SIGINT" live=0
+2026-12-21 16:03:07 MENU SHUTDOWN remaining=0
+2026-12-21 16:03:09 CLI START job=1 pid=56679 workload=backup secs=12 exit=0
+2026-12-21 16:03:09 CLI PAUSE_REQ job=1 pid=56679 request signal=SIGSTOP
+2026-12-21 16:03:09 CLI PAUSED job=1 pid=56679 confirmed signal=SIGSTOP
+2026-12-21 16:03:10 CLI RESUME_REQ job=1 pid=56679 request signal=SIGCONT
+2026-12-21 16:03:10 CLI RESUMED job=1 pid=56679 confirmed signal=SIGCONT
+2026-12-21 16:03:11 CLI STOP_REQ job=1 pid=56679 request signal=SIGTERM
+2026-12-21 16:03:11 CLI TERMINATED job=1 pid=56679 signal=SIGTERM(15)
+2026-12-21 16:03:12 CLI SHUTDOWN_BEGIN reason="script exit" live=0
+2026-12-21 16:03:12 CLI SHUTDOWN remaining=0
+2026-12-21 16:07:12 MENU INTERRUPT SIGINT received
+2026-12-21 16:07:12 MENU SHUTDOWN_BEGIN reason="SIGINT" live=0
+2026-12-21 16:07:12 MENU SHUTDOWN remaining=0
+2026-12-21 16:07:37 MENU START job=1 pid=57826 workload=backup secs=40 exit=0
+2026-12-21 16:08:03 MENU INTERRUPT SIGINT received
+2026-12-21 16:08:03 MENU SHUTDOWN_BEGIN reason="SIGINT" live=1
+2026-12-21 16:08:03 MENU STOP_REQ job=1 pid=57826 shutdown signal=SIGTERM
+2026-12-21 16:08:03 MENU TERMINATED job=1 pid=57826 signal=SIGTERM(15)
+2026-12-21 16:08:03 MENU SHUTDOWN remaining=0
+2026-12-21 16:08:16 MENU START job=1 pid=58002 workload=backup secs=40 exit=0
+2026-12-21 16:08:26 MENU START job=2 pid=58038 workload=report secs=20 exit=0
+2026-12-21 16:08:46 MENU EXIT job=2 pid=58038 code=0
+2026-12-21 16:08:56 MENU EXIT job=1 pid=58002 code=0
