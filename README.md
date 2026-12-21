@@ -20,7 +20,21 @@ TMN4133 System Programming, Group 11 (LU3 Process Management, LU4 Signals).
 - `ps` and Python 3, only for the test suite
  
 Install the toolchain if needed: `sudo dnf install gcc make` (Fedora) or `sudo apt install build-essential` (Ubuntu/Debian).
+
+## Open a terminal in the project root
  
+JobSupervisor is a terminal program. Build and run it from a terminal, not from an editor's Run button.
+Open a terminal and go to the project root, the folder that contains `supervisor.c`:
+ 
+```
+cd path/to/JobSupervisor
+ls
+```
+ 
+`ls` should list `supervisor.c`, `jobs.c`, `demo.jobs` and the `workloads` folder. In VS Code, open the project folder
+(File > Open Folder) and press Ctrl+`; the integrated terminal opens in the project root. Every command in this README
+is run from that terminal in that folder.
+
 ## Build
  
 Run from the project root:
