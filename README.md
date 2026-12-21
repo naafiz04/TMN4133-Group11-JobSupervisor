@@ -11,17 +11,19 @@ A Linux terminal tool that starts small lab jobs (simulated backup and report wo
 
 **Submitted commit / tag:**   
 
-**Requirements** Linux (tested on Fedora Workstation 44, GCC 13.3.0), GCC, make (optional), ps (for the tests), Python 3 (only for tests/run_tests.py).  
+**Requirements:** Linux (tested on Fedora Workstation 44, GCC 13.3.0), GCC, make (optional), ps (for the tests), Python 3 (only for tests/run_tests.py).  
 
-**Build**  
+**Build:**  
 
-Exact commands (the Makefile runs the same three):  
+Exact commands:  
 gcc -Wall -Wextra -O2 -o jobsupervisor supervisor.c jobs.c logger.c  
- gcc -Wall -Wextra -O2 -o workloads/backup workloads/backup.c  
- gcc -Wall -Wextra -O2 -o workloads/report workloads/report.c  
+gcc -Wall -Wextra -O2 -o workloads/backup workloads/backup.c  
+gcc -Wall -Wextra -O2 -o workloads/report workloads/report.c  
    
 or make (and make clean). The build produces no warnings.  
-**Run**  
+
+**Run:**  
+
 Run everything from the project directory (the workloads are looked up in ./workloads).  
 
 | **Mode** | **Command** |   
@@ -29,6 +31,7 @@ Run everything from the project directory (the workloads are looked up in ./work
 | Non-interactive script | ./jobsupervisor --script demo.jobs |   
    
 **Menu**  
+
 1) Start  2) List  3) Pause  4) Resume  5) Stop  6) Exit  
 - **Start** asks for workload [seconds] [exit-code] [stubborn], for example backup 20 or report 5 3.  
 - **Pause / Resume / Stop** ask for a job ID.  
