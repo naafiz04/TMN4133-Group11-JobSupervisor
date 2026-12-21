@@ -1,81 +1,182 @@
-**JOBSUPERVISOR TOOL**  
-
-A terminal tool that starts small lab jobs (simulated backup and report workloads),  
-shows their state, and lets staff pause, resume or stop them. It uses fork(), execv(),  
-waitpid(), kill(), sigaction() and pselect(). Every job it starts is reaped before exit.  
-
-**Repository:** https://github.com/naafiz04/TMN4133-Group11-JobSupervisor
-
-**Group:** 11
-
-**Submitted commit / tag:**   
-
-**Requirements:** Linux (tested on Fedora Workstation 44, GCC 13.3.0), GCC, make (optional), ps (for the tests), Python 3 (only for tests/run_tests.py).  
-
-**Build:**  
-
-Exact commands:  
-gcc -Wall -Wextra -O2 -o jobsupervisor supervisor.c jobs.c logger.c  
-gcc -Wall -Wextra -O2 -o workloads/backup workloads/backup.c  
-gcc -Wall -Wextra -O2 -o workloads/report workloads/report.c  
-   
-or make (and make clean). The build produces no warnings.  
-
-**Run:**  
-
-Run everything from the project directory (the workloads are looked up in ./workloads).  
-
-| **Mode** | **Command** |   
-| Interactive menu | ./jobsupervisor |   
-| Non-interactive script | ./jobsupervisor --script demo.jobs |   
-   
-**Menu**  
-
-1) Start  2) List  3) Pause  4) Resume  5) Stop  6) Exit  
-- **Start** asks for workload [seconds] [exit-code] [stubborn], for example backup 20 or report 5 3.  
-- **Pause / Resume / Stop** ask for a job ID.  
-- Typing Ctrl+C or end-of-file (Ctrl+D) also shuts down cleanly.  
-**Script syntax (**--script FILE **, one command per line)**  
-| | |  
-|-|-|  
-| **Command** | **Meaning** |   
-| start <backup\|report> [seconds] [exit-code] [stubborn] | Start a job. Prints job ID and PID. |   
-| list | Show ID, PID, workload, state and outcome (exit code or terminating signal). |   
-| pause N / resume N / stop N | SIGSTOP / SIGCONT / SIGTERM to live job N. |   
-| wait S | Wait S whole seconds (0-300) while child events are still collected. Ctrl+C interrupts it. |   
-| exit | Clean up and end. End-of-file does the same. |   
-   
-Blank lines and lines starting with # are ignored. **An invalid line is reported and skipped; the script continues.**  
-**Workloads (deterministic, finite)**  
-| | | |  
-|-|-|-|  
-| **Name** | **Default length** | **Purpose** |   
-| backup | 12 one-second steps | Simulated file backup |   
-| report | 8 one-second steps | Simulated report generation |   
-   
-Optional arguments: seconds (1-600), final exit-code (0-255), and stubborn (ignore SIGTERM, to test the shutdown fallback).  
-**Shutdown behaviour**  
-Menu Exit, script exit/end-of-file, input end-of-file and Ctrl+C all do the same: stop accepting jobs, send SIGTERM  
-   
- (plus SIGCONT for paused jobs) to live children, wait a **3 s grace period**, send  **SIGKILL only to the remaining children**,  
-   
- reap everything, then write the final SHUTDOWN log line. Ctrl+C exits with status 130.  
-**Log (**jobs.log **)**  
-Appended across runs: YYYY-MM-DD HH:MM:SS MODE EVENT [job=N] [pid=P] detail. *_REQ events are signal **requests**;  
-   
- PAUSED, RESUMED, EXIT, TERMINATED are **confirmed** state changes seen through waitpid().  
-Environment variables: JOBSUP_LOG (log path, default jobs.log), JOBSUP_WORKLOAD_DIR (default ./workloads).  
-**Tests**  
-python3 tests/run_tests.py runs T1-T7 (plus T7b), acts as the "second terminal" (ps, SIGINT to the supervisor's process  
-   
- group) and writes evidence/Txx.txt, evidence/Txx.log and evidence/results.json. Takes about 90 seconds.  
-**Files**  
-supervisor.c (main loop, signals, commands, shutdown) - jobs.c/.h (job table) - logger.c/.h (log) -  
-   
- workloads/ (backup, report) - demo.jobs - Makefile - tests/.  
-**Known limitations**  
-- stop sends SIGTERM only; a job that ignores it is killed at shutdown (documented fallback), not by stop.  
-- History is bounded to 32 job records; completed records free their active slot (max 4 live jobs).  
-- Workload output shares the terminal, so it can appear between menu prompts.  
-- Signals go to the child PID only (workloads do not fork). Fork failure is handled in code but was not exercised in the tests.  
-- A second Ctrl+C during cleanup is ignored.  
+# JobSupervisor
+ 
+A Linux terminal tool that starts short jobs, reports their state, and lets the operator pause, resume or stop them.
+On exit, every job it started is terminated and reaped. Built in C with `fork()`, `exec`, `waitpid()`, `kill()` and `sigaction()`.
+ 
+TMN4133 System Programming, Group 11 (LU3 Process Management, LU4 Signals).
+ 
+| | |
+|---|---|
+| Repository | https://github.com/naafiz04/TMN4133-Group11-JobSupervisor (private) |
+| Members | [FILL: member names] |
+| Submitted commit / tag | [FILL: commit ID or tag] |
+ 
+## Requirements
+ 
+- Linux (tested on Fedora Workstation 44, GCC 13.3.0)
+- `gcc`; `make` is optional
+- `ps` and Python 3, only for the test suite
+ 
+Install the toolchain if needed: `sudo dnf install gcc make` (Fedora) or `sudo apt install build-essential` (Ubuntu/Debian).
+ 
+## Build
+ 
+Run from the project root:
+ 
+```
+make
+```
+ 
+Equivalent commands without `make`:
+ 
+```
+gcc -Wall -Wextra -O2 -o jobsupervisor supervisor.c jobs.c logger.c
+gcc -Wall -Wextra -O2 -o workloads/backup workloads/backup.c
+gcc -Wall -Wextra -O2 -o workloads/report workloads/report.c
+```
+ 
+The build produces no warnings. Run `make clean` to remove the binaries.
+ 
+## Usage
+ 
+Run the program from the project root; workloads are loaded from `./workloads`.
+ 
+```
+./jobsupervisor                    # interactive menu
+./jobsupervisor --script FILE      # non-interactive script
+```
+ 
+### Menu mode
+ 
+| Option | Action | Input |
+|--------|--------|-------|
+| 1 Start | Start a job | `workload [seconds] [exit-code] [stubborn]`, e.g. `backup 20` |
+| 2 List | Show all jobs | none |
+| 3 Pause | Send SIGSTOP | job ID |
+| 4 Resume | Send SIGCONT | job ID |
+| 5 Stop | Send SIGTERM | job ID |
+| 6 Exit | Clean up and quit | none |
+ 
+Ctrl+C and Ctrl+D (end of input) also run the cleanup before exiting.
+ 
+### Script mode
+ 
+One command per line. Blank lines and lines starting with `#` are ignored.
+ 
+| Command | Description |
+|---------|-------------|
+| `start <backup\|report> [seconds] [exit-code] [stubborn]` | Start a job; prints its job ID and PID |
+| `list` | Show job ID, PID, workload, state and outcome |
+| `pause N` / `resume N` / `stop N` | Control job N |
+| `wait S` | Wait S seconds (0-300) while child events are still collected |
+| `exit` | Clean up and end; end of file does the same |
+ 
+An invalid line is reported and skipped; the script continues.
+ 
+Example (`demo.jobs`):
+ 
+```
+start backup
+list
+pause 1
+wait 1
+list
+resume 1
+wait 1
+stop 1
+wait 1
+list
+exit
+```
+ 
+### Workloads
+ 
+| Name | Default length | Simulates |
+|------|----------------|-----------|
+| `backup` | 12 s | File backup |
+| `report` | 8 s | Report generation |
+ 
+Optional arguments: `seconds` (1-600), `exit-code` (0-255, the status returned when the job ends), and `stubborn`
+(ignore SIGTERM, for testing the shutdown fallback).
+ 
+### Job states
+ 
+| State | Meaning |
+|-------|---------|
+| Running / Paused | The job is alive |
+| Exited | Finished normally; outcome shows `code=N` (`127` means exec failed) |
+| Terminated | Ended by a signal; outcome shows the signal |
+ 
+At most four jobs run at once. A fifth start is rejected; a finished job frees its slot.
+ 
+## Shutdown behaviour
+ 
+Menu Exit, script `exit` or end of file, end of input, and Ctrl+C all follow the same sequence:
+ 
+1. Stop accepting new jobs.
+2. Send SIGTERM to every live job (paused jobs also receive SIGCONT).
+3. Wait up to 3 seconds.
+4. Send SIGKILL only to jobs that are still alive.
+5. Reap all children, then write the final `SHUTDOWN` log entry.
+ 
+## Log
+ 
+Events are appended to `jobs.log` in the working directory:
+ 
+```
+2026-12-08 10:30:01 CLI START job=1 pid=4120 workload=backup secs=12 exit=0
+2026-12-08 10:30:04 CLI PAUSE_REQ job=1 pid=4120 request signal=SIGSTOP
+2026-12-08 10:30:04 CLI PAUSED job=1 pid=4120 confirmed signal=SIGSTOP
+2026-12-08 10:30:05 CLI SHUTDOWN remaining=0
+```
+ 
+Format: `date time MODE EVENT [job=N] [pid=P] detail`, where MODE is `MENU` or `CLI`. Events ending in `_REQ` are signal
+requests; `PAUSED`, `RESUMED`, `EXIT` and `TERMINATED` are state changes confirmed through `waitpid()`.
+ 
+Environment variables: `JOBSUP_LOG` (log path) and `JOBSUP_WORKLOAD_DIR` (workload directory).
+ 
+## Verifying a job from a second terminal
+ 
+```
+ps -o pid,ppid,pgid,stat,cmd -p PID
+```
+ 
+`S` running, `T` paused, `Z` terminated but not reaped, no row means reaped.
+ 
+## Tests
+ 
+```
+python3 tests/run_tests.py
+```
+ 
+Runs T1-T7b (about 90 seconds) and writes captures and logs to `evidence/`. Expected last line: `TOTAL: 18 / 18 passed`.
+ 
+## Troubleshooting
+ 
+| Symptom | Cause and fix |
+|---------|---------------|
+| `make: *** No targets specified and no makefile found` | Not in the project root, or `Makefile` missing. Use the `gcc` commands above. |
+| Job exits at once with code 127 | Workloads not built or not in `./workloads`. Rebuild and run from the project root. |
+| `Error: capacity reached` | Four jobs are already alive. Stop one or wait for one to finish. |
+| `cannot open log` | Directory not writable. Set `JOBSUP_LOG` to a writable path. |
+ 
+## Known limitations
+ 
+- `stop` sends SIGTERM only. A job that ignores it is killed at shutdown by the fallback.
+- Job history is limited to 32 records in memory.
+- Workload output shares the terminal and can appear between menu prompts.
+- Signals are sent to the job's own process; the workloads do not create child processes.
+- A second Ctrl+C during cleanup is ignored.
+- `fork()` failure is handled in code but was not exercised by the tests.
+ 
+## Project layout
+ 
+```
+supervisor.c        main loop, signals, commands, shutdown
+jobs.c, jobs.h      job table
+logger.c, logger.h  timestamped log
+workloads/          backup and report workloads
+demo.jobs           example script
+Makefile            build rules
+tests/              test harness and report builder
+```
