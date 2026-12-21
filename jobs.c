@@ -64,17 +64,7 @@ job_t *jobs_find_pid(pid_t pid)
     for (int i = 0; i < count; i++)
         if (table[i].pid == pid)
             return &table[i];
-    return NULL;
-}
-
-int jobs_count(void) { return count; }
-
-job_t *jobs_at(int index)
-{
-    return (index >= 0 && index < count) ? &table[index] : NULL;
-}
-
-int jobs_live_count(void)
+    
 {
     int n = 0;
     for (int i = 0; i < count; i++)
