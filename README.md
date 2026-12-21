@@ -12,9 +12,6 @@ TMN4133 System Programming, Group 11 (LU3 Process Management, LU4 Signals).
 |   |Mohd Naafiz bin Mohammad Idris
 |   |Kamarul bin Buang
 |   |Sylvester Sam Sibar
-
-|
-| Submitted commit / tag | [FILL: commit ID or tag] |
  
 ## Requirements
  
