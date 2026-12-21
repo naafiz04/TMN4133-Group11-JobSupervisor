@@ -15,7 +15,7 @@ TMN4133 System Programming, Group 11 (LU3 Process Management, LU4 Signals).
  
 ## Requirements
  
-- Linux (tested on Fedora Workstation 44, GCC 13.3.0)
+- Linux (tested on Fedora Workstation 44, GCC 16.2.1)
 - `gcc`; `make` is optional
 - `ps` and Python 3, only for the test suite
  
