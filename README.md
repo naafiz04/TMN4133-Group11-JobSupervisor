@@ -17,7 +17,7 @@ TMN4133 System Programming, Group 11 (LU3 Process Management, LU4 Signals).
 ## Requirements
  
 - Linux (tested on Fedora Workstation 44, GCC 16.2.1)
-- `gcc`; `make` 
+- `gcc`
 - `ps` and Python 3, 
  
 Install the toolchain if needed: `sudo dnf install gcc make` (Fedora) or `sudo apt install build-essential` (Ubuntu/Debian).
@@ -38,13 +38,7 @@ is run from that terminal in that folder.
 
 ## Build
  
-Run from the project root:
- 
-```
-make
-```
- 
-Equivalent commands without `make`:
+Run from the project root in the terminal:
  
 ```
 gcc -Wall -Wextra -O2 -o jobsupervisor supervisor.c jobs.c logger.c
